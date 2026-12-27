@@ -16,7 +16,7 @@ endfunction
 
 task run_phase(uvm_phase phase);
    vif.apbdr_cb.preset_n<=1'b0;
-   @(vif.apbdr_cb);
+   repeat(2) @(vif.apbdr_cb);
    vif.apbdr_cb.preset_n<=1'b1;
    forever
    begin
