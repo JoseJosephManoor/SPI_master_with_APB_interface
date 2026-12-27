@@ -65,7 +65,7 @@ task body();
 
    //DR configure
    start_item(req);
-   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;paddr_i==3'b101;pwdata_i=8'd0;})
+   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;paddr_i==3'b101;pwdata_i!=8'd0;})
    finish_item(req);
 endtask
 endclass
@@ -98,7 +98,7 @@ task body();
 
    //DR configure
    start_item(req);
-   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;paddr_i==3'b101;pwdata_i=8'd0;})
+   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;paddr_i==3'b101;pwdata_i!=8'd0;})
    finish_item(req);
 endtask
 endclass
@@ -131,7 +131,7 @@ task body();
 
    //DR configure
    start_item(req);
-   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;paddr_i==3'b101;pwdata!=8'd0;})
+   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;paddr_i==3'b101;pwdata_i!=8'd0;})
    finish_item(req);
 endtask
 endclass
@@ -197,7 +197,7 @@ task body();
 
    //DR configure
    start_item(req);
-   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;paddr_i==3'b101;pwdata_i=8'd0;})
+   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;paddr_i==3'b101;pwdata_i!=8'd0;})
    finish_item(req);
 endtask
 endclass
@@ -230,7 +230,7 @@ task body();
 
    //DR configure
    start_item(req);
-   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;paddr_i==3'b101;pwdata_i=8'd0;})
+   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;paddr_i==3'b101;pwdata_i!=8'd0;})
    finish_item(req);
 endtask
 endclass
@@ -263,7 +263,7 @@ task body();
 
    //DR configure
    start_item(req);
-   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;paddr_i==3'b101;pwdata_i=8'd0;})
+   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;paddr_i==3'b101;pwdata_i!=8'd0;})
    finish_item(req);
 endtask
 endclass
@@ -277,7 +277,6 @@ endfunction
 
 task body();
    apb_trans req=apb_trans::type_id::create("req");
-   
    //CR1 configure
    start_item(req);
    assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;pwdata_i==8'b0000_0100;paddr_i==3'b000;})
