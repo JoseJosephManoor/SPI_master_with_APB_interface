@@ -72,6 +72,13 @@ begin
 		count <= 3'd0;
 		count1 <= 3'd7;
 	end
+        //CPHA=0 so to prep the data before it is sampled
+        else if(send_data_i && !cpha_i)
+        begin
+           mosi_o <= lsbfe_i ? data_mosi_i[0]:data_mosi_i[7];
+           count <= 3'd1;
+           count1 <= 3'd6;
+        end
 	//reset count/count1 when ss is not asserted to low
 	else if(ss_i)
 	begin
@@ -181,7 +188,7 @@ begin
 		count3 <= 3'd7;
 	end
 	//driven at negedge
-	else if((!cpha_i && cpol_i) || (cpol_i && !cpha_i))
+	else if((!cpha_i && cpol_i) || (!cpol_i && cpha_i))
 	begin
 		//lsb first
 		if(lsbfe_i)
@@ -266,7 +273,6 @@ begin
 	end
 end
 endmodule
-
 
 
 
