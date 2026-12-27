@@ -38,6 +38,8 @@ output reg mosi_send_sclk0_o
 wire pre_sclk_s;
 //12-bit counter  for baud rate control
 reg[11:0] count_s;
+//4 bit counter to count the sclk edges so data corruption dosent happen
+reg[3:0] valid_edge;
 //baud rate divisor
 assign BaudRateDivisor_o = (sppr_i + 1) << (spr_i + 1);
 //initial sclk polarity
@@ -51,14 +53,17 @@ begin
 	begin
 		count_s <= 12'b0;
 		sclk_o <= pre_sclk_s;
+                valid_edge <= 4'b0;
 	end
         //count logic
         else if( (!ss_i) && (!spiswai_i) && ((spi_mode_i == 2'b00) || (spi_mode_i == 2'b01)))
 	begin
-		if(((BaudRateDivisor_o >> 1'b1) - 1'b1) == count_s)
+		if((((BaudRateDivisor_o >> 1'b1) - 1'b1) == count_s) && (!valid_edge[3]))
 		begin
 			sclk_o <= ~sclk_o;
 			count_s <= 12'b0;
+                        if(sclk_o == !cpol_i)
+                        	valid_edge <= valid_edge + 1'b1;
 		end
 		else
 		begin
@@ -70,9 +75,10 @@ begin
 	begin
 		sclk_o <= pre_sclk_s;
 		count_s <= 12'b0;
+                valid_edge <= 4'b0;
 	end
 end
-
+/*
 //generate MISO sample flags
 always@(posedge pclk or negedge preset_n)
 begin
@@ -87,7 +93,7 @@ begin
         else if(((!cpha_i) && (cpol_i)) || ((cpha_i) && (!cpol_i)))
 	begin
             	//asserting miso_receive_sclk0_o flag for 1 pclk
-		if(sclk_o && (count_s == ((BaudRateDivisor_o >> 1'b1) - 1'b1)))
+		if(sclk_o && (count_s == ((BaudRateDivisor_o >> 1'b1) - 1'b1)) && (!valid_edge[3]))
 		begin
 			miso_receive_sclk0_o <= 1'b1; 	
 		end 
@@ -102,7 +108,7 @@ begin
 	else if( ((!cpha_i) && (!cpol_i)) || ((cpha_i) && (cpol_i)) )
 	begin
                 //asserting miso_receive_sclk_o flag for 1 pclk
-                if( (!sclk_o) && (count_s == ((BaudRateDivisor_o >> 1'b1) - 1'b1)))
+                if( (!sclk_o) && (count_s == ((BaudRateDivisor_o >> 1'b1) - 1'b1)) && (!valid_edge[3]))
 		begin
 			miso_receive_sclk_o <= 1'b1; 	
 		end 
@@ -128,7 +134,7 @@ begin
         else if(((!cpha_i) && (cpol_i)) || ((cpha_i) && (!cpol_i)))
 	begin
        		//asserting mosi_send_sclk0_o flag for 1 pclk
-		if(sclk_o && (count_s == ((BaudRateDivisor_o >> 1'b1) - 2'b10)))
+		if(!sclk_o && (count_s == ((BaudRateDivisor_o >> 1'b1) - 1'b1)) && (!valid_edge[3]))
 		begin
 			mosi_send_sclk0_o <= 1'b1; 	
 		end 
@@ -143,7 +149,7 @@ begin
 	else if( ((!cpha_i) && (!cpol_i)) || ((cpha_i) && (cpol_i)) )
 	begin
                	//asserting mosi_send_sclk_o flag for 1 pclk
-               	if( (!sclk_o) && (count_s == ((BaudRateDivisor_o >> 1'b1) - 2'b10)))
+               	if( (sclk_o) && (count_s == ((BaudRateDivisor_o >> 1'b1) - 1'b1)) && (!valid_edge[3]))
 		begin
 			mosi_send_sclk_o <= 1'b1; 	
 		end 
@@ -155,5 +161,30 @@ begin
 		end
 	end
 end
-endmodule
+*/
 
+always@(posedge pclk or negedge !preset_n)
+begin
+	if(!preset)
+        begin
+		miso_receive_sclk_o <= 1'b0;
+		miso_receive_sclk0_o <= 1'b0;
+		mosi_send_sclk_o <= 1'b0;
+		mosi_send_sclk0_o <= 1'b0;
+	end
+	else if(!ss_i && ((spi_mode_i==2'b00)||(spi_mode_i==2'b01)) && !spiswai_i && !valid_edge[3] && (count_s == ((BaudRateDivisor_o >>1)-2'd2)))
+	begin
+        	miso_receive_sclk_o  <= ((!cpha_i && !cpol_i) || (cpha_i && cpol_i)) && !sclk_o;
+        	miso_receive_sclk0_o <= ((!cpha_i && cpol_i) || (cpha_i && !cpol_i)) && sclk_o;
+        	mosi_send_sclk_o     <= ((!cpha_i && !cpol_i) || (cpha_i && cpol_i)) && sclk_o;
+        	mosi_send_sclk0_o    <= ((!cpha_i && cpol_i) || (cpha_i && !cpol_i)) && !sclk_o; 
+	end
+	else
+	begin
+		miso_receive_sclk_o <= 1'b0;
+		miso_receive_sclk0_o <= 1'b0;
+		mosi_send_sclk_o <= 1'b0;
+		mosi_send_sclk0_o <= 1'b0;
+	end
+end
+endmodule
