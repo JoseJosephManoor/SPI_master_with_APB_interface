@@ -138,7 +138,7 @@ function new(string name="v_cpol1_cpha1_msb_seqs");
 endfunction   
 
 function void make_seqs();
-   apb_seqh=cpol1_cpha1_lsb_seqs::type_id::create("apb_seqh");
+   apb_seqh=cpol1_cpha1_msb_seqs::type_id::create("apb_seqh");
    spi_seqh=miso_seqs::type_id::create("spi_seqh");
 endfunction
 endclass
@@ -153,9 +153,8 @@ function void make_seqs();
    apb_seqh=rst_seqs::type_id::create("apb_seqh");
 endfunction
 
-task body()
+task body();
    make_seqs();
    apb_seqh.start(apb_seqrh[0]);   
 endtask
 endclass
-
