@@ -62,8 +62,11 @@ virtual function void config_seq();
 endfunction
 
 task run_phase(uvm_phase phase);
+   phase.raise_objection(this);
    config_seq();
    v_seqs.start(envh.vseqrh);
+   #200;
+   phase.drop_objection(this);
 endtask
 endclass
 
