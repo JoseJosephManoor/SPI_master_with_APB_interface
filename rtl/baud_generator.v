@@ -163,28 +163,25 @@ begin
 end
 */
 
-always@(posedge pclk or negedge !preset_n)
+always@(*)
 begin
-	if(!preset)
-        begin
-		miso_receive_sclk_o <= 1'b0;
-		miso_receive_sclk0_o <= 1'b0;
-		mosi_send_sclk_o <= 1'b0;
-		mosi_send_sclk0_o <= 1'b0;
-	end
-	else if(!ss_i && ((spi_mode_i==2'b00)||(spi_mode_i==2'b01)) && !spiswai_i && !valid_edge[3] && (count_s == ((BaudRateDivisor_o >>1)-2'd2)))
+	miso_receive_sclk_o <= 1'b0;
+	miso_receive_sclk0_o <= 1'b0;
+	mosi_send_sclk_o <= 1'b0;
+	mosi_send_sclk0_o <= 1'b0;
+	
+	if(!ss_i &&  !valid_edge[3] && (count_s == ((BaudRateDivisor_o >>1)-2'd2)))
 	begin
-        	miso_receive_sclk_o  <= ((!cpha_i && !cpol_i) || (cpha_i && cpol_i)) && !sclk_o;
-        	miso_receive_sclk0_o <= ((!cpha_i && cpol_i) || (cpha_i && !cpol_i)) && sclk_o;
-        	mosi_send_sclk_o     <= ((!cpha_i && !cpol_i) || (cpha_i && cpol_i)) && sclk_o;
-        	mosi_send_sclk0_o    <= ((!cpha_i && cpol_i) || (cpha_i && !cpol_i)) && !sclk_o; 
-	end
-	else
-	begin
-		miso_receive_sclk_o <= 1'b0;
-		miso_receive_sclk0_o <= 1'b0;
-		mosi_send_sclk_o <= 1'b0;
-		mosi_send_sclk0_o <= 1'b0;
+		if(cpol_i^cpha_i)
+		begin     
+	   		miso_receive_sclk_o  <= !sclk_o;
+        		mosi_send_sclk_o     <=  sclk_o;
+		end
+		else
+		begin
+        		mosi_send_sclk0_o    <= !sclk_o; 
+        		miso_receive_sclk0_o <=  sclk_o;
+		end
 	end
 end
 endmodule
