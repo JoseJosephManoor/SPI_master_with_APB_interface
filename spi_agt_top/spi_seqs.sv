@@ -6,6 +6,7 @@ endfunction
 endclass
 
 class miso_seqs extends spi_seqs;
+`uvm_object_utils(miso_seqs)
 function new(string name="miso_seqs");
    super.new(name);
 endfunction
