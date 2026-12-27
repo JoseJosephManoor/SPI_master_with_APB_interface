@@ -269,7 +269,7 @@ endtask
 endclass
 
 class rst_seqs extends apb_seqs;
-`uvm_object_utils(cpol1_cpha1_msb_seqs)
+`uvm_object_utils(rst_seqs)
 
 function new(string name="cpol1_cpha1_msb_seqs");
    super.new(name);
