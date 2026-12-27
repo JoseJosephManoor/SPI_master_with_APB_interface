@@ -151,7 +151,11 @@ endfunction
 
 function void make_seqs();
    apb_seqh=rst_seqs::type_id::create("apb_seqh");
-   spi_seqh=miso_seqs::type_id::create("spi_seqh");
 endfunction
+
+task body()
+   make_seqs();
+   apb_seqh.start(apb_seqrh[0]);   
+endtask
 endclass
 
