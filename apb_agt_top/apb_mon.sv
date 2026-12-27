@@ -27,7 +27,8 @@ class apb_mon extends uvm_monitor;
    task collect_data();
       apb_trans xtn;
       xtn=apb_trans::type_id::create("xtn",this);
-      wait(vif.apbmon_cb.pready_o && vif.apbmon_cb.penable_i);
+      do @(vif.apbmon_cb);
+      while(!(vif.apbmon_cb.pready_o && vif.apbmon_cb.penable_i));
       xtn.preset_n=vif.apbmon_cb.preset_n;
       xtn.pwrite_i=vif.apbmon_cb.pwrite_i;
       xtn.pready_o=vif.apbmon_cb.pready_o;
@@ -41,6 +42,8 @@ class apb_mon extends uvm_monitor;
          xtn.prdata_o=vif.apbmon_cb.prdata_o;
       ap.write(xtn);
       `uvm_info(get_type_name(),$sformatf("The data monitored is %0s",xtn.sprint),UVM_MEDIUM)
+    
+    
       m_cfg.apb_mon_cnt++;
    endtask  
 
