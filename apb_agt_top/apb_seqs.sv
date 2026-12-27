@@ -1,0 +1,301 @@
+class apb_seqs extends uvm_sequence#(apb_trans);
+`uvm_object_utils(apb_seqs)
+function new(string name="apb_seqs");
+   super.new(name);
+endfunction
+endclass
+
+class cpol0_cpha0_lsb_seqs extends apb_seqs;
+`uvm_object_utils(cpol0_cpha0_lsb_seqs)
+
+function new(string name="cpol0_cpha0_lsb_seqs");
+   super.new(name);
+endfunction
+
+task body();
+   apb_trans req=apb_trans::type_id::create("req");
+   
+   //CR1 configure
+   start_item(req);
+   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;pwdata_i==8'b1111_0001;paddr_i==3'b000;})
+   finish_item(req);
+   
+   //CR2 configure
+   start_item(req);
+   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;pwdata_i==8'b0000_0000;paddr_i==3'b001;})
+   finish_item(req);
+   
+   //BR configure
+   start_item(req);
+   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;pwdata_i==8'b0001_0001;paddr_i==3'b010;})
+   finish_item(req);
+
+   //DR configure
+   start_item(req);
+   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;paddr_i==3'b101;})
+   finish_item(req);
+endtask
+endclass
+
+
+class cpol0_cpha1_lsb_seqs extends apb_seqs;
+`uvm_object_utils(cpol0_cpha1_lsb_seqs)
+
+function new(string name="cpol0_cpha1_lsb_seqs");
+   super.new(name);
+endfunction
+
+task body();
+   apb_trans req=apb_trans::type_id::create("req");
+   
+   //CR1 configure
+   start_item(req);
+   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;pwdata_i==8'b1111_0101;paddr_i==3'b000;})
+   finish_item(req);
+   
+   //CR2 configure
+   start_item(req);
+   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;pwdata_i==8'b0000_0000;paddr_i==3'b001;})
+   finish_item(req);
+   
+   //BR configure
+   start_item(req);
+   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;pwdata_i==8'b0001_0001;paddr_i==3'b010;})
+   finish_item(req);
+
+   //DR configure
+   start_item(req);
+   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;paddr_i==3'b101;})
+   finish_item(req);
+endtask
+endclass
+
+
+class cpol1_cpha0_lsb_seqs extends apb_seqs;
+`uvm_object_utils(cpol1_cpha0_lsb_seqs)
+
+function new(string name="cpol1_cpha0_lsb_seqs");
+   super.new(name);
+endfunction
+
+task body();
+   apb_trans req=apb_trans::type_id::create("req");
+   
+   //CR1 configure
+   start_item(req);
+   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;pwdata_i==8'b1111_1001;paddr_i==3'b000;})
+   finish_item(req);
+   
+   //CR2 configure
+   start_item(req);
+   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;pwdata_i==8'b0000_0000;paddr_i==3'b001;})
+   finish_item(req);
+   
+   //BR configure
+   start_item(req);
+   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;pwdata_i==8'b0001_0001;paddr_i==3'b010;})
+   finish_item(req);
+
+   //DR configure
+   start_item(req);
+   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;paddr_i==3'b101;})
+   finish_item(req);
+endtask
+endclass
+
+
+class cpol1_cpha1_lsb_seqs extends apb_seqs;
+`uvm_object_utils(cpol1_cpha1_lsb_seqs)
+
+function new(string name="cpol1_cpha1_lsb_seqs");
+   super.new(name);
+endfunction
+
+task body();
+   apb_trans req=apb_trans::type_id::create("req");
+   
+   //CR1 configure
+   start_item(req);
+   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;pwdata_i==8'b1111_1101;paddr_i==3'b000;})
+   finish_item(req);
+   
+   //CR2 configure
+   start_item(req);
+   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;pwdata_i==8'b0000_0000;paddr_i==3'b001;})
+   finish_item(req);
+   
+   //BR configure
+   start_item(req);
+   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;pwdata_i==8'b0001_0001;paddr_i==3'b010;})
+   finish_item(req);
+
+   //DR configure
+   start_item(req);
+   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;paddr_i==3'b101;})
+   finish_item(req);
+endtask
+endclass
+
+
+class cpol0_cpha0_msb_seqs extends apb_seqs;
+`uvm_object_utils(cpol0_cpha0_msb_seqs)
+
+function new(string name="cpol0_cpha0_msb_seqs");
+   super.new(name);
+endfunction
+
+task body();
+   apb_trans req=apb_trans::type_id::create("req");
+   
+   //CR1 configure
+   start_item(req);
+   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;pwdata_i==8'b1111_0000;paddr_i==3'b000;})
+   finish_item(req);
+   
+   //CR2 configure
+   start_item(req);
+   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;pwdata_i==8'b0000_0000;paddr_i==3'b001;})
+   finish_item(req);
+   
+   //BR configure
+   start_item(req);
+   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;pwdata_i==8'b0001_0001;paddr_i==3'b010;})
+   finish_item(req);
+
+   //DR configure
+   start_item(req);
+   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;paddr_i==3'b101;})
+   finish_item(req);
+endtask
+endclass
+
+
+class cpol0_cpha1_msb_seqs extends apb_seqs;
+`uvm_object_utils(cpol0_cpha1_msb_seqs)
+
+function new(string name="cpol0_cpha1_msb_seqs");
+   super.new(name);
+endfunction
+
+task body();
+   apb_trans req=apb_trans::type_id::create("req");
+   
+   //CR1 configure
+   start_item(req);
+   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;pwdata_i==8'b1111_0100;paddr_i==3'b000;})
+   finish_item(req);
+   
+   //CR2 configure
+   start_item(req);
+   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;pwdata_i==8'b0000_0000;paddr_i==3'b001;})
+   finish_item(req);
+   
+   //BR configure
+   start_item(req);
+   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;pwdata_i==8'b0001_0001;paddr_i==3'b010;})
+   finish_item(req);
+
+   //DR configure
+   start_item(req);
+   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;paddr_i==3'b101;})
+   finish_item(req);
+endtask
+endclass
+
+
+class cpol1_cpha0_msb_seqs extends apb_seqs;
+`uvm_object_utils(cpol1_cpha0_msb_seqs)
+
+function new(string name="cpol1_cpha0_msb_seqs");
+   super.new(name);
+endfunction
+
+task body();
+   apb_trans req=apb_trans::type_id::create("req");
+   
+   //CR1 configure
+   start_item(req);
+   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;pwdata_i==8'b1111_1000;paddr_i==3'b000;})
+   finish_item(req);
+   
+   //CR2 configure
+   start_item(req);
+   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;pwdata_i==8'b0000_0000;paddr_i==3'b001;})
+   finish_item(req);
+   
+   //BR configure
+   start_item(req);
+   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;pwdata_i==8'b0001_0001;paddr_i==3'b010;})
+   finish_item(req);
+
+   //DR configure
+   start_item(req);
+   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;paddr_i==3'b101;})
+   finish_item(req);
+endtask
+endclass
+
+
+class cpol1_cpha1_msb_seqs extends apb_seqs;
+`uvm_object_utils(cpol1_cpha1_msb_seqs)
+
+function new(string name="cpol1_cpha1_msb_seqs");
+   super.new(name);
+endfunction
+
+task body();
+   apb_trans req=apb_trans::type_id::create("req");
+   
+   //CR1 configure
+   start_item(req);
+   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;pwdata_i==8'b1111_1100;paddr_i==3'b000;})
+   finish_item(req);
+   
+   //CR2 configure
+   start_item(req);
+   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;pwdata_i==8'b0000_0000;paddr_i==3'b001;})
+   finish_item(req);
+   
+   //BR configure
+   start_item(req);
+   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;pwdata_i==8'b0001_0001;paddr_i==3'b010;})
+   finish_item(req);
+
+   //DR configure
+   start_item(req);
+   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;paddr_i==3'b101;})
+   finish_item(req);
+endtask
+endclass
+
+class rst_seqs extends apb_seqs;
+`uvm_object_utils(cpol1_cpha1_msb_seqs)
+
+function new(string name="cpol1_cpha1_msb_seqs");
+   super.new(name);
+endfunction
+
+task body();
+   apb_trans req=apb_trans::type_id::create("req");
+   
+   //CR1 configure
+   start_item(req);
+   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;pwdata_i==8'b0000_0100;paddr_i==3'b000;})
+   finish_item(req);
+   
+   //CR2 configure
+   start_item(req);
+   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;pwdata_i==8'b0000_0000;paddr_i==3'b001;})
+   finish_item(req);
+   
+   //BR configure
+   start_item(req);
+   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;pwdata_i==8'b0000_0000;paddr_i==3'b010;})
+   finish_item(req);
+
+   //DR configure
+   start_item(req);
+   assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;pwdata_i==8'b0000_0000;paddr_i==3'b101;})
+   finish_item(req);
+endtask
+endclass
