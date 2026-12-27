@@ -364,7 +364,7 @@ end
 
 //...................                       Status Flags                                ...................//
 
-assign modf = (spi_cr_1[MODFEN] && !spi_cr_1[SSOE] && spi_cr_1[MSTR] && !ss_i); //Mode Fault Flag
+assign modf = (spi_cr_2[MODFEN] && !spi_cr_1[SSOE] && spi_cr_1[MSTR] && !ss_i); //Mode Fault Flag
 
 assign spif = (spi_dr != {8{1'b0}});                               //SPI Interrupt Flag
                                 
@@ -521,4 +521,3 @@ assign spr_o = {spi_br[SPR2],spi_br[SPR1],spi_br[SPR0]};
 assign sppr_o = {spi_br[SPPR2],spi_br[SPPR1],spi_br[SPPR0]}; 
 
 endmodule
-
