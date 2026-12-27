@@ -172,7 +172,7 @@ begin
 	
 	if(!ss_i &&  !valid_edge[3] && (count_s == ((BaudRateDivisor_o >>1)-1'd1)))
 	begin
-		if(cpol_i^cpha_i)
+		if(!(cpol_i^cpha_i))
 		begin     
 	   		miso_receive_sclk_o  = !sclk_o;
         		mosi_send_sclk_o     =  sclk_o;
