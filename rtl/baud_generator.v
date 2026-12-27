@@ -165,22 +165,22 @@ end
 
 always@(*)
 begin
-	miso_receive_sclk_o <= 1'b0;
-	miso_receive_sclk0_o <= 1'b0;
-	mosi_send_sclk_o <= 1'b0;
-	mosi_send_sclk0_o <= 1'b0;
+	miso_receive_sclk_o = 1'b0;
+	miso_receive_sclk0_o = 1'b0;
+	mosi_send_sclk_o = 1'b0;
+	mosi_send_sclk0_o = 1'b0;
 	
-	if(!ss_i &&  !valid_edge[3] && (count_s == ((BaudRateDivisor_o >>1)-2'd2)))
+	if(!ss_i &&  !valid_edge[3] && (count_s == ((BaudRateDivisor_o >>1)-1'd1)))
 	begin
 		if(cpol_i^cpha_i)
 		begin     
-	   		miso_receive_sclk_o  <= !sclk_o;
-        		mosi_send_sclk_o     <=  sclk_o;
+	   		miso_receive_sclk_o  = !sclk_o;
+        		mosi_send_sclk_o     =  sclk_o;
 		end
 		else
 		begin
-        		mosi_send_sclk0_o    <= !sclk_o; 
-        		miso_receive_sclk0_o <=  sclk_o;
+        		mosi_send_sclk0_o    = !sclk_o; 
+        		miso_receive_sclk0_o =  sclk_o;
 		end
 	end
 end
