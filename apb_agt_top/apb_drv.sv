@@ -37,7 +37,7 @@ task send_to_dut(apb_transaction xtn);
    vif.apbdr_cb.penable_i<=1'b1;
    wait(vif.apbdr_cb.pready_o);
    if(!xtn.pwrite_i)
-      xtn.prdata_o=vif.apbdr_cb.pready_o;
+      xtn.prdata_o=vif.apbdr_cb.prdata_o;
    `uvm_info(get_type_name(),$sformatf("The transaction driven is: %0s",xtn.sprint()),UVM_MEDIUM)
     m_cfg.apb_drv_cnt++;
     vif.apbdr_cb.psel_i<=1'b0;
