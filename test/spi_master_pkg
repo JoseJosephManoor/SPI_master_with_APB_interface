@@ -1,0 +1,24 @@
+package spi_master_pkg;
+import uvm_pkg::*;
+`include "uvm_macros.svh"
+`include "spi_agt_cfg.sv"
+`include "apb_agt_cfg.sv"
+`include "env_tb_cfg.sv"	
+`include "apb_transaction.sv"
+typedef apb_transaction#(8,3) apb_trans;
+`include "apb_mon.sv"
+`include "apb_drv.sv"
+`include "apb_seqs.sv"
+`include "apb_agt.sv"
+`include "apb_agt_top.sv"
+`include "spi_transaction.sv"
+`include "spi_drv.sv"
+`include "spi_mon.sv"
+`include "spi_seqs.sv"
+`include "spi_agt.sv"
+`include "spi_agt_top.sv"
+`include "virtual_sequencer.sv"
+`include "virtual_sequence.sv"
+`include "env_tb.sv"
+`include "test_lib.sv"
+endpackage
