@@ -328,3 +328,4 @@ task body();
    assert(req.randomize with {pwrite_i==1'b0;preset_n==1'b1;pwdata_i==8'b0000_0000;paddr_i==3'd5;})
    finish_item(req);
 endtask
+endclass
