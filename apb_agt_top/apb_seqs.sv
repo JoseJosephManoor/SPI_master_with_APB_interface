@@ -1,5 +1,6 @@
 class apb_seqs extends uvm_sequence#(apb_trans);
 `uvm_object_utils(apb_seqs)
+int n;
 function new(string name="apb_seqs");
    super.new(name);
 endfunction
@@ -34,6 +35,7 @@ task body();
    start_item(req);
    assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;paddr_i==3'b101;pwdata_i!=8'h0;})
    finish_item(req);
+    
 endtask
 endclass
 
@@ -67,6 +69,7 @@ task body();
    start_item(req);
    assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;paddr_i==3'b101;pwdata_i!=8'd0;})
    finish_item(req);
+
 endtask
 endclass
 
@@ -100,6 +103,7 @@ task body();
    start_item(req);
    assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;paddr_i==3'b101;pwdata_i!=8'd0;})
    finish_item(req);
+
 endtask
 endclass
 
@@ -133,6 +137,7 @@ task body();
    start_item(req);
    assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;paddr_i==3'b101;pwdata_i!=8'd0;})
    finish_item(req);
+   
 endtask
 endclass
 
@@ -166,6 +171,7 @@ task body();
    start_item(req);
    assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;paddr_i==3'b101;pwdata_i!=8'd0;})
    finish_item(req);
+
 endtask
 endclass
 
@@ -199,6 +205,7 @@ task body();
    start_item(req);
    assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;paddr_i==3'b101;pwdata_i!=8'd0;})
    finish_item(req);
+   
 endtask
 endclass
 
@@ -231,6 +238,11 @@ task body();
    //DR configure
    start_item(req);
    assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;paddr_i==3'b101;pwdata_i!=8'd0;})
+   finish_item(req);
+   
+   //Read item
+   start_item(req);
+   assert(req.randomize with {pwrite_i==1'b0;preset_n==1'b1;paddr_i==3'd5;pwdata_i!=8'h0;})
    finish_item(req);
 endtask
 endclass
@@ -265,6 +277,7 @@ task body();
    start_item(req);
    assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;paddr_i==3'b101;pwdata_i!=8'd0;})
    finish_item(req);
+   
 endtask
 endclass
 
@@ -296,5 +309,22 @@ task body();
    start_item(req);
    assert(req.randomize with {pwrite_i==1'b1;preset_n==1'b1;pwdata_i==8'b0000_0000;paddr_i==3'b101;})
    finish_item(req);
+   
 endtask
 endclass
+
+
+class rd_seqs extends apb_seqs;
+`uvm_object_utils(rd_seqs)
+
+function new(string name="rd_seqs");
+   super.new(name);
+endfunction
+
+task body();
+   apb_trans req=apb_trans::type_id::create("req");
+   //read configure
+   start_item(req);
+   assert(req.randomize with {pwrite_i==1'b0;preset_n==1'b1;pwdata_i==8'b0000_0000;paddr_i==3'd5;})
+   finish_item(req);
+endtask
