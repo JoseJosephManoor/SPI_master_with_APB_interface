@@ -47,8 +47,6 @@ begin
    if(m_cfg.has_spi)
       foreach(spi_seqrh[i])
       begin
-         
-        `uvm_info(get_type_name(),"Reached",UVM_LOW);
          spi_seqh.start(spi_seqrh[i]);
 
       end 
