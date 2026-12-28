@@ -27,6 +27,7 @@ task pre_body();
       foreach(apb_seqrh[i])
          apb_seqrh[i]=p_sequencer.apb_seqrh[i];
    end
+
 endtask
 
 virtual function void make_seqs();
@@ -35,6 +36,9 @@ virtual function void make_seqs();
 endfunction
 
 task body();
+begin
+   rd_seqs rd_seqsh;
+   rd_seqsh=rd_seqs::type_id::create("rd_seqsh");
    make_seqs();
    fork
    if(m_cfg.has_apb)
@@ -42,8 +46,19 @@ task body();
          apb_seqh.start(apb_seqrh[i]);
    if(m_cfg.has_spi)
       foreach(spi_seqrh[i])
+      begin
+         
+        `uvm_info(get_type_name(),"Reached",UVM_LOW);
          spi_seqh.start(spi_seqrh[i]);
+
+      end 
    join
+   #200; 
+   if(m_cfg.has_apb) 
+      foreach(apb_seqrh[i])
+         rd_seqsh.start(apb_seqrh[i]);
+   #100;
+end
 endtask
 endclass
 
@@ -158,3 +173,4 @@ task body();
    apb_seqh.start(apb_seqrh[0]);   
 endtask
 endclass
+
