@@ -27,21 +27,23 @@ task run_phase(uvm_phase phase);
 endtask
 
 task send_to_dut(apb_transaction xtn);
+    @(vif.apbdr_cb); 
    vif.apbdr_cb.psel_i<=1'b1;
    vif.apbdr_cb.penable_i<=1'b0;
    vif.apbdr_cb.pwrite_i<=xtn.pwrite_i;
    vif.apbdr_cb.paddr_i<=xtn.paddr_i;
    if(xtn.pwrite_i)
       vif.apbdr_cb.pwdata_i<=xtn.pwdata_i;
-   @(vif.apbdr_cb)
+   @(vif.apbdr_cb);
    vif.apbdr_cb.penable_i<=1'b1;
+   @(vif.apbdr_cb);
    wait(vif.apbdr_cb.pready_o);
    if(!xtn.pwrite_i)
       xtn.prdata_o=vif.apbdr_cb.prdata_o;
    `uvm_info(get_type_name(),$sformatf("The transaction driven is: %0s",xtn.sprint()),UVM_MEDIUM)
     m_cfg.apb_drv_cnt++;
     vif.apbdr_cb.psel_i<=1'b0;
-    vif.apbdr_cb.penable_i<=1'b0;     
+    vif.apbdr_cb.penable_i<=1'b0;    
 endtask
 
 function void report_phase(uvm_phase phase);
