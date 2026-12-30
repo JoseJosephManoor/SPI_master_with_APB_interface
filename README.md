@@ -2,6 +2,8 @@
 
 An 8-bit SPI master controller written in Verilog RTL and configured over an APB bus.
 
+This is a Maven Silicon project.
+
 ## Features
 
 - APB slave interface with a 3-bit address and 8-bit data
@@ -34,10 +36,12 @@ flowchart LR
 
 | Path | Contents |
 |---|---|
-| [`rtl/`](rtl/) | Design source: top level and four sub-modules |
-| [`tb/`](tb/) | One testbench per module, plus one for the top level |
-
-
+| [`rtl/`](rtl/) | Design source (top level and four sub-modules) and the APB and SPI interfaces |
+| [`stim_tb/`](stim_tb/) | Stimulus testbenches, one per module |
+| [`apb_agt_top/`](apb_agt_top/) | UVM APB agent and sequences |
+| [`spi_agt_top/`](spi_agt_top/) | UVM SPI agent and sequences |
+| [`tb/`](tb/) | UVM environment, scoreboard, virtual sequences and top module |
+| [`test/`](test/) | UVM package and tests |
 
 ## Register map
 
@@ -103,3 +107,12 @@ f_SCLK  = f_PCLK / divisor
 
 ## UVM (under development)
 
+The testbench has separate APB and SPI agents, a virtual sequencer, a scoreboard that checks MOSI and MISO data, and functional coverage for both interfaces.
+
+| Test | Covers |
+|---|---|
+| `cpol<0/1>_cpha<0/1>_lsb_test` | Each SPI mode, LSB first |
+| `cpol<0/1>_cpha<0/1>_msb_test` | Each SPI mode, MSB first |
+| `rst_test` | Register writes of reset values |
+
+**Next:** a UVM register model (RAL) for register reset and read/write checks.
