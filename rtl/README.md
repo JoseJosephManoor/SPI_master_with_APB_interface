@@ -9,6 +9,8 @@ Design source for the SPI master. All sequential logic is clocked by `pclk`, and
 | `baud_generator.v` | `spi_baud_generator` | SCLK and sample/shift flags |
 | `spi_slave_select.v` | `spi_slave_select` | Slave select and transfer timing |
 | `shift_reg.v` | `shift_reg` | MOSI serialiser and MISO deserialiser |
+| `apb_if.sv` | `apb_if` | APB interface used by the UVM testbench |
+| `spi_if.sv` | `spi_if` | SPI interface used by the UVM testbench |
 
 ## `spi_master` (top level)
 
@@ -71,5 +73,3 @@ The register map is in the [main README](../README.md#register-map).
 - Shifts out on `mosi_o` and shifts in from `miso_i`, using the flags from the baud generator.
 - `lsbfe_i` selects the bit order.
 - `data_miso_o` shows the received byte only while `receive_data_i` is high, and is `0x00` otherwise.
-
-
