@@ -19,6 +19,7 @@ typedef apb_transaction#(8,3) apb_trans;
 `include "spi_agt_top.sv"
 `include "virtual_sequencer.sv"
 `include "virtual_sequence.sv"
+`include "scoreboard.sv"
 `include "env_tb.sv"
 `include "test_lib.sv"
 endpackage
