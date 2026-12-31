@@ -7,6 +7,8 @@ apb_trans apb_cov_data;
 spi_transaction spi_cov_data;
 function new(string name="scoreboard", uvm_component parent);
    super.new(name,parent);
+   apb_data_coverage=new();
+   spi_data_coverage=new();
 endfunction
 bit[7:0] exp_cr1=4;
 bit[7:0] exp_cr2;
@@ -15,8 +17,6 @@ bit[7:0] exp_miso;
 bit apb_flag, spi_flag;
 int pass, fail;
 function void build_phase(uvm_phase phase);
-   apb_data_coverage=new();
-   spi_data_coverage=new();
    if(!uvm_config_db #(env_tb_cfg) :: get(this,"","env_tb_cfg",m_cfg))
    begin
       `uvm_fatal(get_type_name(),"cannot get config class. have u set it?")
@@ -152,10 +152,10 @@ covergroup apb_data_coverage;
                                             bins read={0};}
    addrx:coverpoint apb_cov_data.paddr_i{bins addr={0,1,2,3,5};}
    errorx:coverpoint apb_cov_data.pslverr_o{bins error={0,1};}
-   wdatax:coverpoint apb_cov_data.pwdata_i{bins wdata_low={8'h00:8'h1f};
-                                          bins wdata_high={8'h20:8'hff};}
-   rdatax:coverpoint apb_cov_data.prdata_o{bins rdata_low={8'h00:8'h1f};
-                                           bins rdata_low={8'h20:8'hff};}
+   wdatax:coverpoint apb_cov_data.pwdata_i{bins wdata_low={[8'h00:8'h1f]};
+                                          bins wdata_high={[8'h20:8'hff]};}
+   rdatax:coverpoint apb_cov_data.prdata_o{bins rdata_low={[8'h00:8'h1f]};
+                                           bins rdata_high={[8'h20:8'hff]};}
    readyx:coverpoint apb_cov_data.pready_o{bins ready={0,1};}
    selx_enable:cross selx, enablex;
    selx_enable_ready: cross selx,enablex,readyx;
@@ -164,12 +164,11 @@ endgroup
 covergroup spi_data_coverage;
    option.per_instance=1;
    slave_select: coverpoint spi_cov_data.ss_o{bins ss={0,1};}
-   miso_data: coverpoint spi_cov_data.miso_i{bins miso_low={8'h00:8'h0f};
-                                             bins miso_high={8'h20:8'hff};}
-   mosi_data:coverpoint spi_cov_data.mosi_o{bins mosi_low={8'h00:8'h0f};
-                                            bins mosi_high={8'h20:8'hff};}
+   miso_data: coverpoint spi_cov_data.miso_i{bins miso_low={[8'h00:8'h0f]};
+                                             bins miso_high={[8'h20:8'hff]};}
+   mosi_data:coverpoint spi_cov_data.mosi_o{bins mosi_low={[8'h00:8'h0f]};
+                                            bins mosi_high={[8'h20:8'hff]};}
    spi_interrupt_request: coverpoint spi_cov_data.spi_interrupt_request_o {bins req={0,1};}
 
 endgroup
 endclass
-
