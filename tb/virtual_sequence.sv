@@ -1,3 +1,37 @@
+class virtual_sequence extends uvm_sequence;
+`uvm_object_utils(virtual_sequence)
+`uvm_declare_p_sequencer(virtual_sequencer)
+
+apb_seqr apb_seqrh[];
+spi_seqr spi_seqrh[];
+apb_seqs apb_seqh;
+spi_seqs spi_seqh;
+env_tb_cfg m_cfg;
+function new(string name="virtual_sequence");
+   super.new(name);
+endfunction
+
+task pre_body();
+   if(!uvm_config_db #(env_tb_cfg)::get(null,get_full_name(),"env_tb_cfg",m_cfg))
+      `uvm_fatal(get_type_name(),"Cannot get config class. Have you set it?")
+   if(m_cfg.has_spi)
+   begin 
+      spi_seqrh=new[m_cfg.no_of_spi];
+      foreach(spi_seqrh[i])
+         spi_seqrh[i]=p_sequencer.spi_seqrh[i];
+   end
+   
+   if(m_cfg.has_apb)
+   begin
+      apb_seqrh=new[m_cfg.no_of_apb];
+      foreach(apb_seqrh[i])
+         apb_seqrh[i]=p_sequencer.apb_seqrh[i];
+   end
+
+endtask
+
+virtual function void make_seqs();
+   apb_seqh=apb_seqs::type_id::create("apb_seqh");
    spi_seqh=spi_seqs::type_id::create("spi_seqh");
 endfunction
 
