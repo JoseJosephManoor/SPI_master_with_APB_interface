@@ -65,7 +65,7 @@ task run_phase(uvm_phase phase);
    phase.raise_objection(this);
    config_seq();
    v_seqs.start(envh.vseqrh);
-   #200;
+   #1300;
    phase.drop_objection(this);
 endtask
 endclass
@@ -204,5 +204,37 @@ function void config_seq();
    v_seqs=v_rst_seqs::type_id::create("v_seqs");
 endfunction
 endclass
+
+class low_data_test extends base_test;
+`uvm_component_utils(low_data_test)
+function new(string name="low_data_test",uvm_component parent);
+   super.new(name,parent);
+endfunction
+
+function void set_spi_config();
+   uvm_config_db#(bit[7:0])::set(this,"*","bit[7:0]",8'b1111_1100);
+endfunction
+
+function void config_seq();
+   v_seqs=v_low_data_seqs::type_id::create("v_seqs");
+endfunction
+endclass
+
+
+class low_power_test extends base_test;
+`uvm_component_utils(low_power_test)
+function new(string name="low_power_test",uvm_component parent);
+   super.new(name,parent);
+endfunction
+
+function void set_spi_config();
+   uvm_config_db#(bit[7:0])::set(this,"*","bit[7:0]",8'b1111_1100);
+endfunction
+
+function void config_seq();
+   v_seqs=v_low_power_seqs::type_id::create("v_seqs");
+endfunction
+endclass
+
 
 
