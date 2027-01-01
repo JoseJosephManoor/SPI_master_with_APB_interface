@@ -18,3 +18,17 @@ task body();
    finish_item(req);
 endtask
 endclass
+
+class miso_low_seqs extends spi_seqs;
+`uvm_object_utils(miso_low_seqs)
+function new(string name="miso_low_seqs");
+   super.new(name);
+endfunction
+
+task body();
+   spi_transaction req=spi_transaction::type_id::create("spi_transaction");
+   start_item(req);
+   req.randomize() with {miso_i<8'h20;};
+   finish_item(req);
+endtask
+endclass
